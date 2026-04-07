@@ -1,0 +1,48 @@
+package protein;
+
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.List;
+
+public class ReportGenerator {
+
+ 
+ public static void generateHtmlReport(List<Donor> donors) {
+     String filename = "donors_report.html";
+     StringBuilder htmlBuilder = new StringBuilder();
+
+    
+     htmlBuilder.append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n");
+     htmlBuilder.append("<meta charset=\"UTF-8\">\n<title>Blood Donor Report</title>\n");
+     htmlBuilder.append("<style>body { font-family: sans-serif; } table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; } tr:nth-child(even) { background-color: #f2f2f2; }</style>\n");
+     htmlBuilder.append("</head>\n<body>\n");
+     htmlBuilder.append("<h1>Blood Donor Registry Report</h1>\n");
+     
+     htmlBuilder.append("<table>\n");
+     htmlBuilder.append("<tr><th>ID</th><th>Name</th><th>Blood Type</th><th>Contact</th><th>City</th></tr>\n");
+
+   
+     for (Donor donor : donors) {
+         htmlBuilder.append("<tr>");
+         htmlBuilder.append("<td>").append(donor.getId()).append("</td>");
+         htmlBuilder.append("<td>").append(donor.getName()).append("</td>");
+         htmlBuilder.append("<td>").append(donor.getBloodType()).append("</td>");
+         htmlBuilder.append("<td>").append(donor.getContactNumber()).append("</td>");
+         htmlBuilder.append("<td>").append(donor.getCity()).append("</td>");
+         htmlBuilder.append("</tr>\n");
+     }
+
+     
+     htmlBuilder.append("</table>\n</body>\n</html>");
+
+     
+     try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
+         writer.write(htmlBuilder.toString());
+         System.out.println("✅ HTML report generated successfully: " + filename);
+     } catch (IOException e) {
+         System.err.println("Error generating HTML report: " + e.getMessage());
+     }
+ }
+}
